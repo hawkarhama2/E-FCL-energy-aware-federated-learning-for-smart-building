@@ -1,0 +1,55 @@
+# Federated Learning Configuration
+
+# Dataset Configuration
+dataset:
+  name: "cifar10"  # Options: cifar10, mnist
+  data_path: "./data"
+  batch_size: 32
+  num_workers: 2
+
+# Model Configuration
+model:
+  name: "cnn"  # Options: cnn, mlp
+  num_classes: 10
+  input_channels: 3  # 3 for CIFAR-10 (RGB), 1 for MNIST (grayscale)
+
+# Federated Learning Configuration
+federated:
+  # Number of clients
+  num_clients: 10
+
+  # Data partitioning
+  partition_type: "iid"  # Options: iid, non-iid
+  alpha: 0.5  # Dirichlet parameter for non-iid (smaller = more non-iid)
+
+  # Training rounds
+  num_rounds: 10
+
+  # Local training
+  local_epochs: 1
+  learning_rate: 0.01
+
+  # Strategy configuration
+  strategy: "fedavg"  # Options: fedavg, fedavgm, fedadam
+  fraction_fit: 1.0  # Fraction of clients to sample for training (1.0 = all)
+  fraction_evaluate: 1.0  # Fraction of clients to sample for evaluation
+  min_fit_clients: 2  # Minimum clients for training
+  min_evaluate_clients: 2  # Minimum clients for evaluation
+  min_available_clients: 2  # Minimum available clients to start
+
+# Server Configuration
+server:
+  address: "0.0.0.0:8080"
+
+# Client Configuration
+client:
+  server_address: "127.0.0.1:8080"
+
+# System Configuration
+system:
+  device: "cpu"  # Options: cpu, cuda
+  seed: 42
+
+# Simulation Mode (run all clients locally)
+simulation:
+  enabled: true  # Set to true for local simulation, false for distributed
